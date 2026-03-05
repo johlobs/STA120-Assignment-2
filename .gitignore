@@ -1,0 +1,10 @@
+.gitignore/
+_drafts/
+.Rhistory
+.RData
+*.tmp
+~$*
+Rplots.pdf
+single_fast_scatter.png
+Normal Distribution.R
+Poisson distribution Youtube.R

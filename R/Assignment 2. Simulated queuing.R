@@ -3,6 +3,9 @@ library(ggplot2)
 library(hexbin)
 library(dplyr)
 
+setwd(tcltk::tk_choose.dir(caption = "Select your project folder"))
+dir.create("output", showWarnings = FALSE)
+
 # -------------------------
 # PARAMETERS 
 # -------------------------
@@ -446,7 +449,9 @@ presentation_table <- summary_table(sim_all)
 View(presentation_table)
 
 # Produce the 3-panel comparison blue density
-make_comparison_plots(sim_all, estetic = "blue")
+p_blue <- make_comparison_plots(sim_all, estetic = "blue")
+ggsave("output/plot_blue.png", plot = p_blue, width = 10, height = 4)
 
 # Produce the 3-panel comparison hexagon
-make_comparison_plots(sim_all, "hex")
+p_hex <- make_comparison_plots(sim_all, estetic = "hex")
+ggsave("output/plot_hex.png", plot = p_hex, width = 10, height = 4)
